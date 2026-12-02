@@ -1,6 +1,6 @@
 namespace AoC26;
 
-public class Day1 : IDay
+public class Day1
 {
     public int Solve(string[] lines, bool part2 = false)
     {
