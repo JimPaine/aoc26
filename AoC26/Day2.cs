@@ -14,22 +14,18 @@ public class Day2
             { 'v', 5 },
         };
 
-        char[] instructions = lines[0].ToCharArray();
+        var instructions = lines[0].ToCharArray().Select(x => map[x]);
         int current = 0;
         int totalMoves = 0;
 
-        if (part2)
-        { 
-            instructions = instructions.OrderByDescending(x => map[x]).ToArray();
-        }
+        if (part2) instructions = instructions.OrderDescending();
             
         foreach (char instruction in instructions)
         {
-            int newPosition = map[instruction];
-            int moves = (newPosition - current + 6) % 6;
+            int moves = (instruction - current + 6) % 6;
             moves = moves == 0 ? 6 : moves;
             totalMoves += moves; 
-            current = newPosition;
+            current = instruction;
             
         }
         return totalMoves;
