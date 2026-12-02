@@ -6,7 +6,7 @@ public class Day2
     {
         var map = new Dictionary<char, int>() 
         {
-            { 'r', 6 },
+            { 'r', 6 }, // part 2 expects r to be first and 6 mod 6 makes no diff
             { 'o', 1 },
             { 'y', 2 },
             { 'g', 3 },
@@ -22,6 +22,7 @@ public class Day2
             
         foreach (char instruction in instructions)
         {
+            // +6 as CSharp mod isn't really mod and this handles negatives
             int moves = (instruction - current + 6) % 6;
             moves = moves == 0 ? 6 : moves;
             totalMoves += moves; 
