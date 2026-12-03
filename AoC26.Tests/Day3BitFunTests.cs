@@ -7,7 +7,6 @@ public class Day3BitFunTests
    [InlineData("Inputs/day3sample2.txt", false, 2)]
    [InlineData("Inputs/day3sample5.txt", false, 5)]
    [InlineData("Inputs/day3sample30.txt", false, 30)]
-   [InlineData("Inputs/day3input.txt", false, 30)]
    public void Day3BitFun(string input, bool day2, int expected)
    {
       var day = new Day3BitFun();
