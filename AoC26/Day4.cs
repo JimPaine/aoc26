@@ -24,23 +24,18 @@ public class Day4
                 foreach ((int i, char c) kv in known)
                 {
                     int remainder = kv.i % n;
-                    
-                    if (!matches.TryAdd(remainder, kv.c))
-                    {
-                        if (matches[remainder] != kv.c)
-                        {
-                            valid = false;
-                            break;
-                        }
-                    }
-                    
-                }
 
-                if (valid)
-                {
-                    total += n;
+                    if (matches.TryAdd(remainder, kv.c)) continue;
+                    if (matches[remainder] == kv.c) continue;
+                        
+                    valid = false;
                     break;
                 }
+
+                if (!valid) continue;
+                
+                total += n;
+                break;
             }
         }
         
